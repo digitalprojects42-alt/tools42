@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tools42.digitalprojects42.workers.dev/sitemap.xml
