@@ -1,107 +1,65 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="it">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Tools 42 - Free online tools for everyday tasks.">
-  <title>Tools 42 — Simple tools. Smarter life.</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #fafafa;
-      color: #171717;
-    }
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 25px 7%;
-      border-bottom: 1px solid #eaeaea;
-    }
-    .logo { font-size: 23px; font-weight: 750; }
-    .logo span { color: #777; }
-    button {
-      background: white;
-      border: 1px solid #ddd;
-      padding: 9px 15px;
-      border-radius: 7px;
-      cursor: pointer;
-    }
-    main {
-      max-width: 850px;
-      margin: 120px auto;
-      padding: 0 25px;
-      text-align: center;
-    }
-    h1 {
-      font-size: clamp(42px, 8vw, 68px);
-      letter-spacing: -3px;
-      margin-bottom: 20px;
-    }
-    p {
-      color: #777;
-      font-size: 18px;
-      line-height: 1.7;
-    }
-    .tag {
-      display: inline-block;
-      font-size: 12px;
-      color: #666;
-      border: 1px solid #ddd;
-      padding: 7px 12px;
-      border-radius: 20px;
-      margin-bottom: 22px;
-    }
-    footer {
-      text-align: center;
-      color: #999;
-      font-size: 13px;
-      padding: 30px;
-    }
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Tools 42: strumenti online gratuiti, semplici e veloci. Apri. Fai. Fatto.">
+<meta name="theme-color" content="#f7f7f5">
+<title>Tools 42 — Apri. Fai. Fatto.</title>
+<style>
+:root{--bg:#f7f7f5;--ink:#191919;--muted:#777;--line:#e8e8e4;--blue:#245bdb;--soft:#eef2ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}
+header{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(5%,calc((100% - 1080px)/2));background:#fff}
+.logo{font-size:23px;font-weight:800;letter-spacing:-1px}.logo span{color:var(--blue)}.lang{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 13px;font-weight:650}
+main{max-width:1080px;margin:auto;padding:68px 22px 76px}.hero{text-align:center;margin:0 auto 43px;max-width:720px}.eyebrow{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:6px 12px;color:var(--muted);font-size:11px;font-weight:750;letter-spacing:1px}
+h1{font-size:clamp(43px,7vw,68px);letter-spacing:-3.5px;line-height:1.04;margin:20px 0 14px}.hero p{font-size:17px;color:var(--muted);margin:0}
+.search{max-width:570px;margin:29px auto 0}.search input{width:100%;height:53px;border:1px solid #deded9;border-radius:12px;background:#fff;padding:0 17px;outline:none}.search input:focus,.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #245bdb18}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px}.toolbar h2{font-size:18px;margin:0}.filters{display:flex;gap:7px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:transparent;color:#666;border-radius:99px;padding:7px 12px;font-size:13px}.filter.active{background:var(--ink);border-color:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.tool-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;text-align:left;min-height:150px;transition:.15s}.tool-card:hover{transform:translateY(-2px);border-color:#c9c9c2;box-shadow:0 8px 24px #17171708}.tool-icon{width:38px;height:38px;border-radius:11px;background:var(--soft);color:var(--blue);display:grid;place-items:center;font-size:18px;font-weight:750;margin-bottom:14px}.tool-card h3{margin:0 0 5px;font-size:16px}.tool-card p{margin:0;color:var(--muted);font-size:13px}.empty{grid-column:1/-1;text-align:center;padding:40px;color:var(--muted)}
+.panel{display:none;margin:24px auto 0;background:#fff;border:1px solid var(--line);border-radius:15px;padding:22px;max-width:700px}.panel.open{display:block}.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.panel-head h2{margin:0;font-size:21px}.close{border:1px solid var(--line);background:#fff;border-radius:8px;width:34px;height:34px;font-size:19px;color:#666}.field{margin:12px 0}.field label{display:block;font-size:13px;font-weight:650;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;border:1px solid #deded9;border-radius:9px;padding:11px 12px;background:#fff;outline:none}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.action{border:0;background:var(--ink);color:#fff;border-radius:9px;padding:10px 15px;font-weight:650}.result{margin-top:15px;background:#f3f5fa;border-radius:10px;padding:14px;font-weight:700;min-height:46px}.hint{font-size:12px;color:var(--muted)}#qrcode{margin-top:15px;display:flex;justify-content:center}
+footer{border-top:1px solid var(--line);text-align:center;padding:24px;color:#999;font-size:12px}
+@media(max-width:740px){main{padding-top:48px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar{align-items:flex-start;flex-direction:column}.hero p{font-size:15px}}
+@media(max-width:480px){header{height:64px;padding:0 18px}main{padding:42px 15px 55px}h1{letter-spacing:-2.5px}.grid{grid-template-columns:1fr}.tool-card{min-height:125px;padding:17px}.fields{grid-template-columns:1fr}.panel{padding:17px}}
+</style>
 </head>
 <body>
-  <header>
-    <div class="logo">Tools <span>42.</span></div>
-    <button id="lang" onclick="toggleLang()">EN</button>
-  </header>
-
-  <main>
-    <div class="tag" id="tag">IL TUO SPAZIO DI STRUMENTI ONLINE</div>
-    <h1 id="title">Semplici strumenti.<br>Nuove possibilità.</h1>
-    <p id="description">
-      Strumenti online pratici, veloci e gratuiti.
-      Tutto ciò che ti serve, in un unico posto.
-    </p>
-  </main>
-
-  <footer>© 2026 Tools 42</footer>
-
-  <script>
-    let english = false;
-
-    function toggleLang() {
-      english = !english;
-
-      document.documentElement.lang = english ? "en" : "it";
-      document.getElementById("lang").textContent =
-        english ? "IT" : "EN";
-
-      document.getElementById("tag").textContent = english
-        ? "YOUR ONLINE TOOLBOX"
-        : "IL TUO SPAZIO DI STRUMENTI ONLINE";
-
-      document.getElementById("title").innerHTML = english
-        ? "Simple tools.<br>Smarter possibilities."
-        : "Semplici strumenti.<br>Nuove possibilità.";
-
-      document.getElementById("description").textContent = english
-        ? "Practical, fast and free online tools. Everything you need, in one place."
-        : "Strumenti online pratici, veloci e gratuiti. Tutto ciò che ti serve, in un unico posto.";
-    }
-  </script>
-</body>
-</html>
+<header><div class="logo">Tools <span>42.</span></div><button class="lang" id="langBtn">EN</button></header>
+<main>
+<section class="hero"><div class="eyebrow" id="eyebrow">IL TUO SPAZIO DI STRUMENTI ONLINE</div><h1 id="headline">Apri. Fai. Fatto.</h1><p id="intro">Strumenti semplici, gratuiti e veloci per le piccole cose di ogni giorno.</p><div class="search"><input id="search" type="search" placeholder="Cerca uno strumento..." autocomplete="off"></div></section>
+<section><div class="toolbar"><h2 id="toolsTitle">Tutti gli strumenti</h2><div class="filters" id="filters"></div></div><div class="grid" id="toolGrid"></div><div class="panel" id="toolPanel" aria-live="polite"></div></section>
+</main>
+<footer>© 2026 Tools 42 · <span id="footerText">Strumenti gratuiti. Nessuna registrazione.</span></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const tools=[
+{id:"percent",cat:"calc",icon:"%",it:["Calcolatore percentuale","Calcola percentuali in pochi secondi."],en:["Percentage calculator","Calculate percentages in seconds."]},
+{id:"discount",cat:"calc",icon:"−",it:["Calcolatore sconti","Scopri il prezzo finale e quanto risparmi."],en:["Discount calculator","Find the final price and your savings."]},
+{id:"vat",cat:"calc",icon:"€",it:["Calcolatore IVA","Aggiungi o scorpora l’IVA da un importo."],en:["VAT calculator","Add or remove VAT from an amount."]},
+{id:"words",cat:"text",icon:"¶",it:["Contatore parole","Conta parole, caratteri e frasi."],en:["Word counter","Count words, characters and sentences."]},
+{id:"units",cat:"convert",icon:"↔",it:["Convertitore unità","Converti lunghezze, pesi e temperature."],en:["Unit converter","Convert length, weight and temperature."]},
+{id:"qr",cat:"gen",icon:"▦",it:["Generatore QR Code","Crea un codice QR direttamente nel browser."],en:["QR code generator","Create a QR code right in your browser."]}
+];
+const categories={all:["Tutti","All"],calc:["Calcoli","Calculations"],text:["Testi","Text"],convert:["Conversioni","Conversions"],gen:["Generatori","Generators"]};
+const $=id=>document.getElementById(id);let english=false,activeCat="all",activeTool=null;
+const tr=(it,en)=>english?en:it,lang=()=>english?"en":"it";
+function render(){document.documentElement.lang=lang();$("eyebrow").textContent=tr("IL TUO SPAZIO DI STRUMENTI ONLINE","YOUR ONLINE TOOLBOX");$("intro").textContent=tr("Strumenti semplici, gratuiti e veloci per le piccole cose di ogni giorno.","Simple, free and fast tools for everyday tasks.");$("search").placeholder=tr("Cerca uno strumento...","Search for a tool...");$("toolsTitle").textContent=tr("Tutti gli strumenti","All tools");$("footerText").textContent=tr("Strumenti gratuiti. Nessuna registrazione.","Free tools. No sign-up required.");$("langBtn").textContent=english?"IT":"EN";$("filters").innerHTML=Object.entries(categories).map(([k,v])=>'<button class="filter '+(activeCat===k?'active':'')+'" data-cat="'+k+'">'+v[english?1:0]+'</button>').join("");$("filters").querySelectorAll("button").forEach(b=>b.onclick=()=>{activeCat=b.dataset.cat;renderGrid()});renderGrid()}
+function renderGrid(){const q=$("search").value.trim().toLowerCase(),list=tools.filter(x=>(activeCat==="all"||x.cat===activeCat)&&(!q||(x.it.join(" ")+" "+x.en.join(" ")).toLowerCase().includes(q)));$("toolGrid").innerHTML=list.length?list.map(x=>'<button class="tool-card" data-id="'+x.id+'"><div class="tool-icon">'+x.icon+'</div><h3>'+x[lang()][0]+'</h3><p>'+x[lang()][1]+'</p></button>').join(""):'<div class="empty">'+tr("Nessuno strumento trovato.","No tools found.")+'</div>';$("toolGrid").querySelectorAll("button").forEach(b=>b.onclick=()=>openTool(b.dataset.id))}
+function openTool(id){activeTool=id;const x=tools.find(t=>t.id===id),p=$("toolPanel");p.classList.add("open");let b="";
+if(id==="percent")b='<div class="fields"><div class="field"><label>'+tr("Percentuale (%)","Percentage (%)")+'</label><input id="a" type="number" step="any"></div><div class="field"><label>'+tr("Valore","Value")+'</label><input id="b" type="number" step="any"></div></div><button class="action" onclick="calculate()">'+tr("Calcola","Calculate")+'</button><div class="result" id="result">'+tr("Inserisci i valori per iniziare.","Enter values to begin.")+'</div>';
+if(id==="discount")b='<div class="fields"><div class="field"><label>'+tr("Prezzo originale (€)","Original price (€)")+'</label><input id="a" type="number" min="0" step="any"></div><div class="field"><label>'+tr("Sconto (%)","Discount (%)")+'</label><input id="b" type="number" min="0" max="100" step="any"></div></div><button class="action" onclick="calculate()">'+tr("Calcola prezzo","Calculate price")+'</button><div class="result" id="result"></div>';
+if(id==="vat")b='<div class="fields"><div class="field"><label>'+tr("Importo (€)","Amount (€)")+'</label><input id="a" type="number" min="0" step="any"></div><div class="field"><label>IVA (%)</label><input id="b" type="number" min="0" step="any" value="22"></div></div><div class="field"><label>'+tr("Operazione","Operation")+'</label><select id="mode"><option value="add">'+tr("Aggiungi IVA","Add VAT")+'</option><option value="remove">'+tr("Scorpora IVA","Remove VAT")+'</option></select></div><button class="action" onclick="calculate()">'+tr("Calcola","Calculate")+'</button><div class="result" id="result"></div>';
+if(id==="words")b='<div class="field"><label>'+tr("Il tuo testo","Your text")+'</label><textarea id="wordsText" rows="7" placeholder="'+tr("Incolla o scrivi qui il testo...","Paste or type your text here...")+'"></textarea></div><div class="result" id="result">0 '+tr("parole","words")+' · 0 '+tr("caratteri","characters")+' · 0 '+tr("frasi","sentences")+'</div>';
+if(id==="units")b='<div class="fields"><div class="field"><label>'+tr("Categoria","Category")+'</label><select id="unitCat"><option value="length">'+tr("Lunghezza","Length")+'</option><option value="weight">'+tr("Peso","Weight")+'</option><option value="temp">'+tr("Temperatura","Temperature")+'</option></select></div><div class="field"><label>'+tr("Valore","Value")+'</label><input id="a" type="number" step="any" value="1"></div></div><div class="fields"><div class="field"><label>'+tr("Da","From")+'</label><select id="unitFrom"></select></div><div class="field"><label>'+tr("A","To")+'</label><select id="unitTo"></select></div></div><div class="result" id="result"></div>';
+if(id==="qr")b='<div class="field"><label>'+tr("Testo o indirizzo web","Text or web address")+'</label><input id="qrText" placeholder="https://example.com"></div><button class="action" onclick="makeQR()">'+tr("Genera QR Code","Generate QR code")+'</button><div id="qrcode"></div><p class="hint">'+tr("Il testo viene elaborato nel browser; la libreria QR è caricata da un CDN esterno.","Text is processed in your browser; the QR library is loaded from an external CDN.")+'</p>';
+p.innerHTML='<div class="panel-head"><h2>'+x[lang()][0]+'</h2><button class="close" onclick="closeTool()" aria-label="Close">×</button></div>'+b;if(id==="words")$("wordsText").addEventListener("input",countWords);if(id==="units"){updateUnits();$("unitCat").onchange=updateUnits;$("a").oninput=convertUnits;$("unitFrom").onchange=convertUnits;$("unitTo").onchange=convertUnits}p.scrollIntoView({behavior:"smooth",block:"nearest"})}
+function closeTool(){$("toolPanel").classList.remove("open");activeTool=null}
+function fmt(n){return new Intl.NumberFormat(english?"en-US":"it-IT",{maximumFractionDigits:4}).format(n)}
+function calculate(){const a=Number($("a").value),b=Number($("b").value);if($("a").value===""||$("b").value===""||!Number.isFinite(a)||!Number.isFinite(b)){$("result").textContent=tr("Inserisci entrambi i valori.","Enter both values.");return}let s="";if(activeTool==="percent")s=fmt(a/100*b)+" = "+fmt(a)+"% "+tr("di","of")+" "+fmt(b);if(activeTool==="discount"){if(b<0||b>100){$("result").textContent=tr("Lo sconto deve essere tra 0 e 100%.","Discount must be between 0 and 100%.");return}s=tr("Prezzo finale: ","Final price: ")+fmt(a*(1-b/100))+" € · "+tr("Risparmi: ","You save: ")+fmt(a*b/100)+" €"}if(activeTool==="vat"){if(b<0){$("result").textContent=tr("L'IVA non può essere negativa.","VAT cannot be negative.");return}const base=$("mode").value==="add"?a:a/(1+b/100),vat=$("mode").value==="add"?a*b/100:a-base,total=$("mode").value==="add"?a+vat:a;s=tr("Imponibile: ","Net: ")+fmt(base)+" € · IVA: "+fmt(vat)+" € · "+tr("Totale: ","Total: ")+fmt(total)+" €"}$("result").textContent=s}
+function countWords(){const s=$("wordsText").value.trim(),w=s?s.split(/\s+/).length:0,c=$("wordsText").value.length,n=s?(s.match(/[.!?]+(?=\s|$)/g)||[]).length:0;$("result").textContent=w+" "+tr("parole","words")+" · "+c+" "+tr("caratteri","characters")+" · "+n+" "+tr("frasi","sentences")}
+const units={length:{m:1,km:1000,cm:.01,mm:.001,mi:1609.344,ft:.3048},weight:{kg:1,g:.001,mg:.000001,lb:.45359237,oz:.028349523125},temp:{C:0,F:0,K:0}};
+const names={m:"Metri (m)",km:"Chilometri (km)",cm:"Centimetri (cm)",mm:"Millimetri (mm)",mi:"Miglia (mi)",ft:"Piedi (ft)",kg:"Chilogrammi (kg)",g:"Grammi (g)",mg:"Milligrammi (mg)",lb:"Libbre (lb)",oz:"Once (oz)",C:"Celsius (°C)",F:"Fahrenheit (°F)",K:"Kelvin (K)"};
+function updateUnits(){const keys=Object.keys(units[$("unitCat").value]);$("unitFrom").innerHTML=keys.map(k=>'<option value="'+k+'">'+names[k]+'</option>').join("");$("unitTo").innerHTML=keys.map((k,i)=>'<option value="'+k+'" '+(i===1?'selected':'')+'>'+names[k]+'</option>').join("");convertUnits()}
+function convertUnits(){if(!$("unitFrom"))return;const cat=$("unitCat").value,v=Number($("a").value),f=$("unitFrom").value,t=$("unitTo").value;let n;if(cat==="temp"){const c=f==="C"?v:f==="F"?(v-32)*5/9:v-273.15;n=t==="C"?c:t==="F"?c*9/5+32:c+273.15}else n=v*units[cat][f]/units[cat][t];$("result").textContent=fmt(n)+" "+t}
+function makeQR(){const v=$("qrText").value.trim();$("qrcode").innerHTML="";if(!v){$("qrcode").textContent=tr("Inserisci un testo o un link.","Enter text or a link.");return}if(typeof QRCode==="undefined"){$("qrcode").textContent=tr("Generatore non disponibile: ricarica la pagina e riprova.","Generator unavailable: reload and try again.");return}new QRCode($("qrcode"),{text:v,width:200,height:200,colorDark:"#191919",colorLight:"#fff",correctLevel:QRCode.CorrectLevel.M})}
+$("search").addEventListener("input",renderGrid);$("langBtn").onclick=()=>{english=!english;render();if(activeTool)openTool(activeTool)};render();
+</script>
+</body></html>
